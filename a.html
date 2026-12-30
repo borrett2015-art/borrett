@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飛天馬騮｜玩到唔識嬲</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 設定繁體中文漫畫風字體與基本樣式 */
+    body {
+      font-family: 'Noto Sans HK', system-ui, -apple-system, sans-serif;
+      background-color: #7dd3fc;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* 漫畫式硬邊陰影與邊框 */
+    .comic-card {
+      border: 4px solid #0f172a;
+      box-shadow: 7px 7px 0px #0f172a;
+      border-radius: 24px;
+    }
+
+    .comic-btn {
+      border: 3px solid #0f172a;
+      box-shadow: 5px 5px 0px #0f172a;
+      border-radius: 18px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .comic-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0px #0f172a;
+    }
+
+    .comic-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow: 1px 1px 0px #0f172a;
+    }
+
+    /* 音效徽章浮動動畫 */
+    @keyframes popBadge {
+      0% { opacity: 0; transform: translateY(12px) scale(0.6) rotate(-8deg); }
+      25% { opacity: 1; transform: translateY(-8px) scale(1.15) rotate(4deg); }
+      80% { opacity: 1; transform: translateY(-24px) scale(1) rotate(-2deg); }
+      100% { opacity: 0; transform: translateY(-38px) scale(0.85) rotate(0deg); }
+    }
+
+    .sfx-pop {
+      animation: popBadge 1.05s ease-out forwards;
+    }
+
+    /* 漫畫網點背景 */
+    .halftone-bg {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.14) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+    }
+  </style>
+</head>
+<body class="halftone-bg min-h-screen">
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-sky-300/95 backdrop-blur border-b-4 border-slate-900">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 font-black text-xl sm:text-2xl tracking-tight">
+        <span class="inline-flex items-center justify-center w-11 h-11 rounded-2xl bg-amber-300 border-3 border-slate-900 shadow-[3px_3px_0_#0f172a] text-2xl">🐵</span>
+        <span>飛天馬騮</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 font-bold text-slate-900">
+        <a href="#features" class="hover:text-rose-600 transition">三大特點</a>
+        <a href="#game" class="hover:text-rose-600 transition">試玩彈射</a>
+        <a href="#safety" class="hover:text-rose-600 transition">安全 FAQ</a>
+      </nav>
+      <button
+        id="openOrderBtn"
+        type="button"
+        class="comic-btn bg-rose-500 text-white font-black px-4 py-2 text-sm sm:text-base cursor-pointer"
+      >
+        立即預訂
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero 區塊：置中標語「飛天馬騮，玩到唔識嬲」 -->
+    <section class="relative overflow-hidden py-12 sm:py-16 px-4">
+      <div class="max-w-5xl mx-auto text-center relative z-10">
+        <div class="inline-flex items-center gap-2 bg-amber-300 border-3 border-slate-900 rounded-full px-4 py-1.5 font-black text-sm shadow-[4px_4px_0_#0f172a] mb-5">
+          <span>⚡</span>
+          <span>專為小朋友而設嘅爆笑彈射玩具</span>
+        </div>
+
+        <h1 class="text-5xl sm:text-7xl font-black tracking-tight text-slate-900 drop-shadow-[0_4px_0_#fde047]">
+          飛天馬騮
+        </h1>
+
+        <!-- 置中標語 -->
+        <div class="mt-5 inline-block bg-rose-500 text-white comic-card px-6 sm:px-10 py-4">
+          <p class="text-2xl sm:text-4xl font-black tracking-wide">
+            飛天馬騮，玩到唔識嬲
+          </p>
+        </div>
+
+        <p class="mt-6 max-w-2xl mx-auto text-base sm:text-xl font-bold text-slate-900/90 leading-relaxed">
+          一拉一放，馬騮即刻衝上雲霄！軟綿綿唔整親、弧線估你唔到，屋企客廳同公園秒變笑聲戰場。
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#game"
+            class="comic-btn bg-amber-300 text-slate-900 font-black px-7 py-3.5 text-lg inline-flex items-center gap-2"
+          >
+            <span>🚀</span>
+            <span>即刻彈射試玩</span>
+          </a>
+          <button
+            id="heroOrderBtn"
+            type="button"
+            class="comic-btn bg-white text-slate-900 font-black px-7 py-3.5 text-lg cursor-pointer"
+          >
+            <span>📦</span>
+            <span>查詢預訂優惠</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三大核心特點 -->
+    <section id="features" class="py-12 px-4">
+      <div class="max-w-6xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-black text-center mb-10">
+          點解小朋友一見就笑？三大必玩特點
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <!-- 特點一：彈射裝置 -->
+          <article class="comic-card bg-amber-300 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-white border-3 border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center text-4xl mb-5">
+                🏹
+              </div>
+              <span class="inline-block bg-slate-900 text-amber-300 text-xs font-black px-3 py-1 rounded-full mb-2">
+                特點一
+              </span>
+              <h3 class="text-2xl font-black mb-3">彈射裝置</h3>
+              <p class="font-bold text-slate-900/90 leading-relaxed">
+                高回彈橡筋＋防滑底座設計，小朋友單手都拉得順。可調角度發射，由低飛擦地到高空拋物線都得。
+              </p>
+            </div>
+          </article>
+
+          <!-- 特點二：彈射馬騮 -->
+          <article class="comic-card bg-white p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-sky-200 border-3 border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center text-4xl mb-5">
+                🐒
+              </div>
+              <span class="inline-block bg-sky-500 text-white text-xs font-black px-3 py-1 rounded-full mb-2">
+                特點二
+              </span>
+              <h3 class="text-2xl font-black mb-3">彈射馬騮</h3>
+              <p class="font-bold text-slate-900/90 leading-relaxed">
+                柔軟矽膠＋慢回彈海綿身體，落地識得「dup」一聲彈起。黐住牆壁、雪櫃或者天花都唔怕整花。
+              </p>
+            </div>
+          </article>
+
+          <!-- 特點三：搞笑 -->
+          <article class="comic-card bg-rose-400 text-slate-900 p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="w-16 h-16 rounded-2xl bg-amber-200 border-3 border-slate-900 shadow-[4px_4px_0_#0f172a] flex items-center justify-center text-4xl mb-5">
+                🤣
+              </div>
+              <span class="inline-block bg-white text-rose-600 text-xs font-black px-3 py-1 rounded-full mb-2">
+                特點三
+              </span>
+              <h3 class="text-2xl font-black mb-3">搞笑</h3>
+              <p class="font-bold leading-relaxed">
+                反白眼、伸脷、起飛尖叫樣樣齊！每次起飛都好似拍緊爆笑慢動作，輸贏都笑到肚痛，真係玩到唔識嬲。
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 互動 Canvas 彈射小遊戲 -->
+    <section id="game" class="py-12 px-4">
+      <div class="max-w-5xl mx-auto comic-card bg-white p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-5">
+          <div>
+            <span class="inline-block bg-amber-300 border-2 border-slate-900 rounded-full px-3 py-0.5 text-xs font-black mb-1">
+              互動試玩區
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black">飛天馬騮彈射挑戰</h2>
+            <p class="text-sm sm:text-base font-bold text-slate-600">
+              喺發射器度「拖曳向後拉」再放手，或者直接撳「一鍵彈射」！
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div class="bg-sky-100 border-3 border-slate-900 rounded-2xl px-4 py-2 text-center">
+              <div class="text-xs font-black text-slate-600">最高距離</div>
+              <div id="bestScore" class="text-xl font-black text-rose-600">0 m</div>
+            </div>
+            <div class="bg-amber-100 border-3 border-slate-900 rounded-2xl px-4 py-2 text-center">
+              <div class="text-xs font-black text-slate-600">今次飛行</div>
+              <div id="lastScore" class="text-xl font-black text-slate-900">0 m</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Canvas 容器（含音效徽章層） -->
+        <div class="relative w-full rounded-2xl border-4 border-slate-900 overflow-hidden bg-sky-200">
+          <canvas id="launcherCanvas" class="block w-full h-[340px] sm:h-[420px] touch-none cursor-grab active:cursor-grabbing"></canvas>
+          <div id="sfxLayer" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+        </div>
+
+        <!-- 控制按鈕列 -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <button
+            id="quickLaunchBtn"
+            type="button"
+            class="comic-btn bg-rose-500 text-white font-black px-6 py-3 cursor-pointer"
+          >
+            🎯 一鍵彈射！
+          </button>
+          <button
+            id="resetGameBtn"
+            type="button"
+            class="comic-btn bg-amber-300 text-slate-900 font-black px-6 py-3 cursor-pointer"
+          >
+            🔄 重設馬騮
+          </button>
+          <button
+            id="toggleSoundBtn"
+            type="button"
+            class="comic-btn bg-sky-200 text-slate-900 font-black px-5 py-3 cursor-pointer"
+          >
+            🔊 音效：開
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 安全須知與常見問題（FAQ） -->
+    <section id="safety" class="py-12 px-4">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-3xl sm:text-4xl font-black text-center mb-8">家長安心區 &amp; FAQ</h2>
+        <div class="space-y-4">
+          <details class="comic-card bg-white p-5" open>
+            <summary class="font-black text-lg cursor-pointer">物料安唔安全？會唔會整親小朋友？</summary>
+            <p class="mt-3 font-bold text-slate-700 leading-relaxed">
+              馬騮本體採用無毒柔軟矽膠及慢回彈海綿，重量輕巧；彈射器亦經過圓角打磨，減低撞擊風險。
+            </p>
+          </details>
+          <details class="comic-card bg-white p-5">
+            <summary class="font-black text-lg cursor-pointer">幾多歲啱玩？需要大人陪同嗎？</summary>
+            <p class="mt-3 font-bold text-slate-700 leading-relaxed">
+              建議 5 歲或以上小朋友遊玩。年紀較細嘅小朋友建議由家長陪同，並避免向眼睛、面部或易碎物品發射。
+            </p>
+          </details>
+          <details class="comic-card bg-white p-5">
+            <summary class="font-black text-lg cursor-pointer">整污糟咗點清潔？</summary>
+            <p class="mt-3 font-bold text-slate-700 leading-relaxed">
+              可用清水加少少溫和洗潔精輕輕抹洗，自然風乾即可，切勿放入高溫烘乾機。
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-4 border-slate-900 bg-amber-300 py-6 px-4 text-center font-black">
+    <p>🐵 飛天馬騮 — 飛天馬騮，玩到唔識嬲</p>
+  </footer>
+
+  <!-- 預訂／查詢 Modal -->
+  <div id="orderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4">
+    <div class="comic-card bg-white max-w-md w-full p-6 relative">
+      <button
+        id="closeOrderBtn"
+        type="button"
+        aria-label="關閉視窗"
+        class="absolute top-4 right-4 w-9 h-9 rounded-xl border-2 border-slate-900 bg-amber-300 font-black cursor-pointer"
+      >
+        ✕
+      </button>
+      <h3 class="text-2xl font-black mb-2">預訂／查詢「飛天馬騮」</h3>
+      <p class="text-sm font-bold text-slate-600 mb-4">
+        留低聯絡資料，我哋會盡快話你知現貨套裝同優惠！
+      </p>
+      <form id="orderForm" class="space-y-3">
+        <div>
+          <label class="block text-sm font-black mb-1">家長稱呼</label>
+          <input type="text" required placeholder="例如：陳太" class="w-full rounded-xl border-3 border-slate-900 px-3 py-2 font-bold" />
+        </div>
+        <div>
+          <label class="block text-sm font-black mb-1">電郵或 WhatsApp</label>
+          <input type="text" required placeholder="例如：9123 4567" class="w-full rounded-xl border-3 border-slate-900 px-3 py-2 font-bold" />
+        </div>
+        <div>
+          <label class="block text-sm font-black mb-1">套裝數量</label>
+          <select class="w-full rounded-xl border-3 border-slate-900 px-3 py-2 font-bold bg-white">
+            <option value="1">單隻裝（彈射器 x1 + 馬騮 x1）</option>
+            <option value="2">孖寶笑彈裝（彈射器 x2 + 馬騮 x3）</option>
+            <option value="4">派對狂歡裝（彈射器 x4 + 馬騮 x6）</option>
+          </select>
+        </div>
+        <button type="submit" class="comic-btn w-full bg-rose-500 text-white font-black py-3 cursor-pointer">
+          送出預訂查詢
+        </button>
+      </form>
+      <div id="orderFeedback" class="hidden mt-4 rounded-xl bg-emerald-100 border-2 border-slate-900 p-3 font-black text-emerald-900 text-sm">
+        收到！我哋已記錄你嘅查詢，準備迎接飛天馬騮！🎉
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- Web Audio 簡易搞笑音效（無需外部音檔） ---
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playBoingSound(power = 1) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        const startFreq = 160 + power * 90;
+        osc.frequency.setValueAtTime(startFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(startFreq * 2.4, now + 0.14);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.36);
+
+        gain.gain.setValueAtTime(0.18, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.4);
+      } catch (err) {
+        // 忽略未授權音訊錯誤
+      }
+    }
+
+    // --- 音效徽章彈出 ---
+    const sfxLayer = document.getElementById('sfxLayer');
+    const sfxWords = ['Boing!!', 'Weeee!!', 'dup!!', '哈哈哈哈哈！', '飛呀！！', '唔識嬲！'];
+
+    function spawnSfxBadge(text, xPercent = 50, yPercent = 35) {
+      const badge = document.createElement('div');
+      badge.className = 'sfx-pop absolute bg-amber-300 text-slate-900 font-black text-sm sm:text-lg px-3 py-1 rounded-full border-3 border-slate-900 shadow-[3px_3px_0_#0f172a]';
+      badge.textContent = text;
+      badge.style.left = `${Math.max(8, Math.min(82, xPercent))}%`;
+      badge.style.top = `${Math.max(10, Math.min(75, yPercent))}%`;
+      sfxLayer.appendChild(badge);
+      setTimeout(() => badge.remove(), 1100);
+    }
+
+    // --- Canvas 彈射物理與繪製 ---
+    const canvas = document.getElementById('launcherCanvas');
+    const ctx = canvas.getContext('2d');
+    const bestScoreEl = document.getElementById('bestScore');
+    const lastScoreEl = document.getElementById('lastScore');
+
+    let width = 800;
+    let height = 400;
+    let groundY = 340;
+    let anchor = { x: 120, y: 265 };
+
+    let monkey = {
+      x: 120,
+      y: 265,
+      vx: 0,
+      vy: 0,
+      radius: 26,
+      angle: 0,
+      state: 'idle', // 'idle' | 'dragging' | 'flying'
+      expression: 'happy' // 'happy' | 'scream' | 'dizzy'
+    };
+
+    let trail = [];
+    let bestMeters = 0;
+    let isDragging = false;
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(300, rect.width);
+      height = Math.max(260, rect.height);
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      groundY = height - 56;
+      anchor = {
+        x: Math.min(130, width * 0.18),
+        y: groundY - 72
+      };
+
+      if (monkey.state === 'idle') {
+        monkey.x = anchor.x;
+        monkey.y = anchor.y;
+      }
+    }
+
+    function getPointerPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function startDrag(e) {
+      if (monkey.state === 'flying') return;
+      const pos = getPointerPos(e);
+      const dist = Math.hypot(pos.x - monkey.x, pos.y - monkey.y);
+      if (dist < 75) {
+        isDragging = true;
+        monkey.state = 'dragging';
+        monkey.expression = 'happy';
+      }
+    }
+
+    function moveDrag(e) {
+      if (!isDragging || monkey.state !== 'dragging') return;
+      const pos = getPointerPos(e);
+      const maxPull = 95;
+      const dx = pos.x - anchor.x;
+      const dy = pos.y - anchor.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxPull) {
+        monkey.x = anchor.x + (dx / dist) * maxPull;
+        monkey.y = anchor.y + (dy / dist) * maxPull;
+      } else {
+        monkey.x = pos.x;
+        monkey.y = pos.y;
+      }
+    }
+
+    function endDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      const pullX = anchor.x - monkey.x;
+      const pullY = anchor.y - monkey.y;
+      const pullDist = Math.hypot(pullX, pullY);
+
+      if (pullDist < 14) {
+        resetMonkey();
+        return;
+      }
+
+      launchWithVector(pullX * 0.24, pullY * 0.24);
+    }
+
+    function launchWithVector(vx, vy) {
+      monkey.vx = vx;
+      monkey.vy = vy;
+      monkey.state = 'flying';
+      monkey.expression = 'scream';
+      trail = [];
+      const power = Math.min(2.2, Math.hypot(vx, vy) / 10);
+      playBoingSound(power);
+      spawnSfxBadge('Boing!!', 18, 52);
+      setTimeout(() => spawnSfxBadge('Weeee!!', 42, 26), 180);
+    }
+
+    function resetMonkey() {
+      isDragging = false;
+      monkey.state = 'idle';
+      monkey.x = anchor.x;
+      monkey.y = anchor.y;
+      monkey.vx = 0;
+      monkey.vy = 0;
+      monkey.angle = 0;
+      monkey.expression = 'happy';
+      trail = [];
+    }
+
+    function drawBackground() {
+      // 雲朵
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      const clouds = [
+        { x: width * 0.25, y: 65, r: 28 },
+        { x: width * 0.58, y: 50, r: 34 },
+        { x: width * 0.85, y: 80, r: 24 }
+      ];
+      clouds.forEach((c) => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.arc(c.x + c.r * 0.8, c.y + 4, c.r * 0.75, 0, Math.PI * 2);
+        ctx.arc(c.x - c.r * 0.8, c.y + 6, c.r * 0.65, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 草地
+      ctx.fillStyle = '#4ade80';
+      ctx.fillRect(0, groundY, width, height - groundY);
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, groundY, width, 4);
+
+      // 距離標記線
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 12px "Noto Sans HK", sans-serif';
+      for (let x = anchor.x + 120; x < width - 20; x += 120) {
+        const meters = Math.round((x - anchor.x) / 14);
+        ctx.fillRect(x, groundY, 3, 10);
+        ctx.fillText(`${meters}m`, x - 12, groundY + 26);
+      }
+    }
+
+    function drawCatapult() {
+      // 彈射器支架
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+
+      ctx.beginPath();
+      ctx.moveTo(anchor.x, groundY);
+      ctx.lineTo(anchor.x, anchor.y - 14);
+      ctx.stroke();
+
+      // 橡筋
+      ctx.strokeStyle = '#f43f5e';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(anchor.x - 10, anchor.y - 10);
+      ctx.lineTo(monkey.x, monkey.y);
+      ctx.lineTo(anchor.x + 10, anchor.y - 10);
+      ctx.stroke();
+
+      // 瞄準虛線（拉緊時）
+      if (monkey.state === 'dragging') {
+        const vx = (anchor.x - monkey.x) * 0.24;
+        const vy = (anchor.y - monkey.y) * 0.24;
+        ctx.save();
+        ctx.setLineDash([7, 7]);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        let simX = monkey.x;
+        let simY = monkey.y;
+        let simVx = vx;
+        let simVy = vy;
+        ctx.moveTo(simX, simY);
+        for (let i = 0; i < 18; i++) {
+          simVy += 0.42;
+          simX += simVx;
+          simY += simVy;
+          ctx.lineTo(simX, simY);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
+    function drawMonkey() {
+      // 飛行軌跡
+      trail.forEach((pt, idx) => {
+        ctx.fillStyle = `rgba(254, 240, 138, ${((idx + 1) / trail.length) * 0.7})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 7 * ((idx + 1) / trail.length), 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.save();
+      ctx.translate(monkey.x, monkey.y);
+      ctx.rotate(monkey.angle);
+
+      // 耳朵
+      ctx.fillStyle = '#92400e';
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(-25, -2, 10, 0, Math.PI * 2);
+      ctx.arc(25, -2, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 頭部
+      ctx.fillStyle = '#b45309';
+      ctx.beginPath();
+      ctx.arc(0, 0, monkey.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 臉部淺色區
+      ctx.fillStyle = '#fde68a';
+      ctx.beginPath();
+      ctx.ellipse(0, 6, 18, 13, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 搞笑表情
+      ctx.fillStyle = '#0f172a';
+      if (monkey.expression === 'scream') {
+        // 尖叫圓眼
+        ctx.beginPath();
+        ctx.arc(-9, -6, 5.5, 0, Math.PI * 2);
+        ctx.arc(9, -6, 5.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(-8, -7, 2, 0, Math.PI * 2);
+        ctx.arc(10, -7, 2, 0, Math.PI * 2);
+        ctx.fill();
+        // 大張口
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.ellipse(0, 10, 8, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      } else if (monkey.expression === 'dizzy') {
+        // 暈陀陀 X 眼
+        ctx.lineWidth = 2.5;
+        [-9, 9].forEach((ex) => {
+          ctx.beginPath();
+          ctx.moveTo(ex - 4, -9);
+          ctx.lineTo(ex + 4, -1);
+          ctx.moveTo(ex + 4, -9);
+          ctx.lineTo(ex - 4, -1);
+          ctx.stroke();
+        });
+        ctx.beginPath();
+        ctx.arc(0, 10, 5, 0, Math.PI);
+        ctx.stroke();
+      } else {
+        // 開心笑眼
+        ctx.beginPath();
+        ctx.arc(-9, -5, 3.5, 0, Math.PI * 2);
+        ctx.arc(9, -5, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(0, 6, 9, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    function updatePhysics() {
+      if (monkey.state === 'flying') {
+        monkey.vy += 0.42; // 重力
+        monkey.x += monkey.vx;
+        monkey.y += monkey.vy;
+        monkey.angle += monkey.vx * 0.025;
+
+        trail.push({ x: monkey.x, y: monkey.y });
+        if (trail.length > 18) trail.shift();
+
+        // 落地反彈
+        if (monkey.y + monkey.radius >= groundY) {
+          monkey.y = groundY - monkey.radius;
+          monkey.vy = -monkey.vy * 0.52;
+          monkey.vx *= 0.72;
+          monkey.expression = 'dizzy';
+
+          const distMeters = Math.max(1, Math.round((monkey.x - anchor.x) / 14));
+          lastScoreEl.textContent = `${distMeters} m`;
+          if (distMeters > bestMeters) {
+            bestMeters = distMeters;
+            bestScoreEl.textContent = `${bestMeters} m`;
+          }
+
+          if (Math.abs(monkey.vy) > 3.5) {
+            playBoingSound(0.6);
+            const randomWord = sfxWords[Math.floor(Math.random() * sfxWords.length)];
+            spawnSfxBadge(randomWord, (monkey.x / width) * 100, (monkey.y / height) * 100);
+          } else {
+            monkey.vx = 0;
+            monkey.vy = 0;
+          }
+        }
+
+        // 撞牆回彈
+        if (monkey.x + monkey.radius >= width - 6) {
+          monkey.x = width - 6 - monkey.radius;
+          monkey.vx = -Math.abs(monkey.vx) * 0.65;
+          spawnSfxBadge('dup!!', 82, (monkey.y / height) * 100);
+        }
+      }
+    }
+
+    function loop() {
+      ctx.clearRect(0, 0, width, height);
+      drawBackground();
+      drawCatapult();
+      updatePhysics();
+      drawMonkey();
+      requestAnimationFrame(loop);
+    }
+
+    // 事件綁定
+    canvas.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+
+    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrag(e); }, { passive: false });
+    window.addEventListener('touchmove', (e) => { if (isDragging) { e.preventDefault(); moveDrag(e); } }, { passive: false });
+    window.addEventListener('touchend', endDrag);
+
+    document.getElementById('quickLaunchBtn').addEventListener('click', () => {
+      resetMonkey();
+      const randomBoost = 13 + Math.random() * 7;
+      launchWithVector(randomBoost, -(11 + Math.random() * 6));
+    });
+
+    document.getElementById('resetGameBtn').addEventListener('click', resetMonkey);
+
+    const toggleSoundBtn = document.getElementById('toggleSoundBtn');
+    toggleSoundBtn.addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      toggleSoundBtn.textContent = soundEnabled ? '🔊 音效：開' : '🔇 音效：靜音';
+    });
+
+    // Modal 控制
+    const orderModal = document.getElementById('orderModal');
+    const openOrderBtns = [document.getElementById('openOrderBtn'), document.getElementById('heroOrderBtn')];
+    const closeOrderBtn = document.getElementById('closeOrderBtn');
+    const orderForm = document.getElementById('orderForm');
+    const orderFeedback = document.getElementById('orderFeedback');
+
+    openOrderBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        orderModal.classList.remove('hidden');
+        orderModal.classList.add('flex');
+      });
+    });
+
+    closeOrderBtn.addEventListener('click', () => {
+      orderModal.classList.add('hidden');
+      orderModal.classList.remove('flex');
+    });
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) {
+        orderModal.classList.add('hidden');
+        orderModal.classList.remove('flex');
+      }
+    });
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      orderFeedback.classList.remove('hidden');
+      orderForm.reset();
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      loop();
+    });
+  </script>
+</body>
+</html>
